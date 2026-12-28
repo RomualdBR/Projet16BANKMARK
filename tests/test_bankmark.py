@@ -1,9 +1,9 @@
 import unittest
-from bankmark.texte import analyser_modalites
+from bankmark.texte import *
 
-class TestAnalyseModalites(unittest.TestCase):
+class TestBanckmarckTexte(unittest.TestCase):
 
-    def test_analyser_modalites_nominal(self):
+    def test_analyser_modalites(self):
         # Test avec un format standard issu du codebook
         texte = "no:Non; yes: Oui"
         attendu = {'no': 'Non', 'yes': 'Oui'}
