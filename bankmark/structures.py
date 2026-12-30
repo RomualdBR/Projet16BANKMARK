@@ -1,5 +1,5 @@
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -24,8 +24,8 @@ class Contact:
     identifiant: str
     valeurs: dict[str, object]
     souscrit: bool
-    # init=False car ce champ est calculé automatiquement dans __post_init__
-    numero: int = 0
+    # init=False évite de devoir passer 'numero' au constructeur
+    numero: int = field(default=0, init=False)
 
     def __post_init__(self):
         # On extrait le numéro après le 'C' dans 'C1', 'C2', etc.
@@ -101,23 +101,98 @@ def depuis_lignes(entete, lignes):
     return contacts
 
 
-# --- Fonctions des prochaines branches de la Phase 2 (stubs en attente) ---
-
 def repartition_souscriptions(contacts):
-    return Counter()
+    """Compte les contacts 'Oui' et 'Non' avec collections.Counter."""
+    compteur = Counter()
+
+    for contact in contacts:
+        if contact.souscrit:
+            compteur["Oui"] = compteur["Oui"] + 1
+        else:
+            compteur["Non"] = compteur["Non"] + 1
+
+    return compteur
 
 
 def index_par_mois(contacts):
-    return defaultdict(dict)
+    """Construit index[mois][libelle_souscription] = [identifiants...]."""
+    index = defaultdict(lambda: defaultdict(list))
+
+    for contact in contacts:
+        mois_num = contact.mois
+        if contact.souscrit:
+            libelle = "Oui"
+        else:
+            libelle = "Non"
+        index[mois_num][libelle].append(contact.identifiant)
+
+    return index
 
 
 def tableau_croise(contacts, colonne, codebook):
-    return {}
+    """Calcule effectif et taux de souscription pour chaque modalité d'une colonne."""
+    # On récupère le dictionnaire de traduction des modalités si disponible
+    modalites_fr = None
+    if codebook is not None and colonne in codebook:
+        _, modalites_fr = codebook[colonne]
+
+    totaux = Counter()
+    souscriptions = Counter()
+
+    for contact in contacts:
+        valeur_brute = str(contact.valeurs.get(colonne, ""))
+
+        # On traduit la modalité en français si le codebook le permet
+        if modalites_fr is not None and valeur_brute in modalites_fr:
+            libelle = modalites_fr[valeur_brute]
+        else:
+            libelle = valeur_brute
+
+        totaux[libelle] = totaux[libelle] + 1
+        if contact.souscrit:
+            souscriptions[libelle] = souscriptions[libelle] + 1
+
+    resultat = {}
+    for libelle, effectif in totaux.items():
+        nb_oui = souscriptions[libelle]
+        if effectif > 0:
+            taux = nb_oui / effectif
+        else:
+            taux = 0.0
+
+        resultat[libelle] = {
+            "effectif": effectif,
+            "souscriptions": nb_oui,
+            "taux": taux,
+        }
+
+    return resultat
 
 
 def classement_professions(contacts, effectif_min=500):
-    return []
+    """Classe les professions (effectif >= effectif_min) par taux décroissant puis nom."""
+    totaux = Counter()
+    souscriptions = Counter()
 
+    for contact in contacts:
+        profession = str(contact.valeurs.get("job", ""))
+        totaux[profession] = totaux[profession] + 1
+        if contact.souscrit:
+            souscriptions[profession] = souscriptions[profession] + 1
+
+    lignes_classement = []
+    for profession, effectif in totaux.items():
+        # On garde uniquement les professions assez représentées
+        if effectif < effectif_min:
+            continue
+
+        nb_oui = souscriptions[profession]
+        taux = nb_oui / effectif
+        lignes_classement.append((profession, effectif, taux))
+
+    # Tri par taux décroissant (-taux), puis par nom croissant (profession)
+    lignes_classement.sort(key=lambda item: (-item[2], item[0]))
+    return lignes_classement
 
 def vers_matrice(contacts):
     return np.empty((0, 7), dtype=np.int64), np.empty((0,), dtype=np.int64)
