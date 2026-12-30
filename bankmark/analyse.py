@@ -2,12 +2,12 @@ import timeit
 
 import numpy as np
 
-from bankmark import moteur_boucles, moteur_numpy
+from bankmark import boucles, moteur_numpy
 from bankmark.structures import COLONNES_NUMERIQUES
 
 # Registre commun des deux moteurs (même interface)
 MOTEURS = {
-    "boucles": moteur_boucles,
+    "boucles": boucles,
     "numpy": moteur_numpy,
 }
 
@@ -82,7 +82,7 @@ def chronometrer(X, y, repetitions=3):
 
     # On utilise timeit.repeat pour mesurer proprement chaque moteur
     temps_boucles_liste = timeit.repeat(
-        stmt=lambda: moteur_boucles.correlations_colonnes(X_grand, y_grand),
+        stmt=lambda: boucles.correlations_colonnes(X_grand, y_grand),
         number=1,
         repeat=repetitions,
     )
