@@ -1,0 +1,103 @@
+{
+  "effectif_total": 45211,
+  "repartition": {
+    "Oui": 5289,
+    "Non": 39922
+  },
+  "taux_souscription": 0.117,
+  "top3_professions": [
+    {
+      "profession": "Étudiant",
+      "effectif": 938,
+      "taux": 0.2868
+    },
+    {
+      "profession": "Retraité",
+      "effectif": 2264,
+      "taux": 0.2279
+    },
+    {
+      "profession": "Sans emploi",
+      "effectif": 1303,
+      "taux": 0.155
+    }
+  ],
+  "taux_par_mois": {
+    "jan": 0.1012,
+    "feb": 0.1665,
+    "mar": 0.5199,
+    "apr": 0.1968,
+    "may": 0.0672,
+    "jun": 0.1022,
+    "jul": 0.0909,
+    "aug": 0.1101,
+    "sep": 0.4646,
+    "oct": 0.4377,
+    "nov": 0.1015,
+    "dec": 0.4673
+  },
+  "solde": {
+    "mediane": 448.0,
+    "ecart_type": 3044.73
+  },
+  "fichiers_octets": {
+    "full": 4610348
+  },
+  "qualite": {
+    "valides": 45211,
+    "rejets": 0,
+    "motifs": {},
+    "inconnus": {
+      "contact": 13020,
+      "poutcome": 36959,
+      "education": 1857,
+      "job": 288
+    }
+  },
+  "moteur_utilise": "numpy",
+  "synthese_moteur": {
+    "age_moyen": 40.94,
+    "ecart_type_age": 10.62,
+    "taux_souscription": 0.117,
+    "variable_plus_correlee": "duration",
+    "correlation": 0.395,
+    "duree_moyenne_souscripteurs": 537.3
+  },
+  "facteurs_principaux": [
+    {
+      "colonne": "duration",
+      "libelle": "Durée du dernier appel (s)",
+      "correlation": 0.3945
+    },
+    {
+      "colonne": "pdays",
+      "libelle": "Jours depuis la campagne précédente",
+      "correlation": 0.1036
+    },
+    {
+      "colonne": "previous",
+      "libelle": "Contacts avant la campagne",
+      "correlation": 0.0932
+    },
+    {
+      "colonne": "campaign",
+      "libelle": "Contacts pendant la campagne",
+      "correlation": -0.0732
+    },
+    {
+      "colonne": "balance",
+      "libelle": "Solde annuel moyen (euros)",
+      "correlation": 0.0528
+    },
+    {
+      "colonne": "day",
+      "libelle": "Jour du dernier contact",
+      "correlation": -0.0283
+    },
+    {
+      "colonne": "age",
+      "libelle": "Âge (années)",
+      "correlation": 0.0252
+    }
+  ]
+}
