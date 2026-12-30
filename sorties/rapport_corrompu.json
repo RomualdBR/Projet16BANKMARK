@@ -1,0 +1,96 @@
+{
+  "effectif_total": 4,
+  "repartition": {
+    "Oui": 0,
+    "Non": 4
+  },
+  "taux_souscription": 0.0,
+  "top3_professions": [
+    {
+      "profession": "Cadre",
+      "effectif": 1,
+      "taux": 0.0
+    },
+    {
+      "profession": "Entrepreneur",
+      "effectif": 2,
+      "taux": 0.0
+    },
+    {
+      "profession": "Technicien",
+      "effectif": 1,
+      "taux": 0.0
+    }
+  ],
+  "taux_par_mois": {
+    "may": 0.0
+  },
+  "solde": {
+    "mediane": 15.5,
+    "ecart_type": 923.25
+  },
+  "fichiers_octets": {
+    "full": 1041
+  },
+  "qualite": {
+    "valides": 4,
+    "rejets": 5,
+    "motifs": {
+      "code hors dictionnaire (colonne job: 'astronaut')": 1,
+      "valeur manquante (colonne age)": 1,
+      "valeur non numérique (colonne balance: '1 200,50')": 1,
+      "nombre de colonnes incorrect (1 au lieu de 17)": 1,
+      "code hors dictionnaire (colonne month: 'mai')": 1
+    },
+    "inconnus": {
+      "contact": 4,
+      "poutcome": 4
+    }
+  },
+  "moteur_utilise": "numpy",
+  "synthese_moteur": {
+    "age_moyen": 42.0,
+    "ecart_type_age": 10.27,
+    "taux_souscription": 0.0,
+    "variable_plus_correlee": "age",
+    "correlation": 0.0,
+    "duree_moyenne_souscripteurs": 0.0
+  },
+  "facteurs_principaux": [
+    {
+      "colonne": "previous",
+      "libelle": "Contacts avant la campagne",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "pdays",
+      "libelle": "Jours depuis la campagne précédente",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "campaign",
+      "libelle": "Contacts pendant la campagne",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "duration",
+      "libelle": "Durée du dernier appel (s)",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "day",
+      "libelle": "Jour du dernier contact",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "balance",
+      "libelle": "Solde annuel moyen (euros)",
+      "correlation": 0.0
+    },
+    {
+      "colonne": "age",
+      "libelle": "Âge (années)",
+      "correlation": 0.0
+    }
+  ]
+}

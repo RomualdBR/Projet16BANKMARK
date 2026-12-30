@@ -1,0 +1,109 @@
+{
+  "effectif_total": 4521,
+  "repartition": {
+    "Oui": 521,
+    "Non": 4000
+  },
+  "taux_souscription": 0.1152,
+  "top3_professions": [
+    {
+      "profession": "Retraité",
+      "effectif": 230,
+      "taux": 0.2348
+    },
+    {
+      "profession": "Étudiant",
+      "effectif": 84,
+      "taux": 0.2262
+    },
+    {
+      "profession": "Inconnu",
+      "effectif": 38,
+      "taux": 0.1842
+    }
+  ],
+  "taux_par_mois": {
+    "jan": 0.1081,
+    "feb": 0.1712,
+    "mar": 0.4286,
+    "apr": 0.1911,
+    "may": 0.0665,
+    "jun": 0.1036,
+    "jul": 0.0864,
+    "aug": 0.1248,
+    "sep": 0.3269,
+    "oct": 0.4625,
+    "nov": 0.1003,
+    "dec": 0.45
+  },
+  "solde": {
+    "mediane": 444.0,
+    "ecart_type": 3009.31
+  },
+  "fichiers_octets": {
+    "full": 64663
+  },
+  "qualite": {
+    "valides": 4521,
+    "rejets": 0,
+    "motifs": {},
+    "inconnus": {
+      "poutcome": 3705,
+      "contact": 1324,
+      "education": 187,
+      "job": 38
+    }
+  },
+  "moteur_utilise": "numpy",
+  "synthese_moteur": {
+    "age_moyen": 41.17,
+    "ecart_type_age": 10.58,
+    "taux_souscription": 0.115,
+    "variable_plus_correlee": "duration",
+    "correlation": 0.401,
+    "duree_moyenne_souscripteurs": 552.7
+  },
+  "facteurs_principaux": [
+    {
+      "colonne": "duration",
+      "libelle": "Durée du dernier appel (s)",
+      "correlation": 0.4011
+    },
+    {
+      "colonne": "previous",
+      "libelle": "Contacts avant la campagne",
+      "correlation": 0.1167
+    },
+    {
+      "colonne": "pdays",
+      "libelle": "Jours depuis la campagne précédente",
+      "correlation": 0.1041
+    },
+    {
+      "colonne": "campaign",
+      "libelle": "Contacts pendant la campagne",
+      "correlation": -0.0611
+    },
+    {
+      "colonne": "age",
+      "libelle": "Âge (années)",
+      "correlation": 0.0451
+    },
+    {
+      "colonne": "balance",
+      "libelle": "Solde annuel moyen (euros)",
+      "correlation": 0.0179
+    },
+    {
+      "colonne": "day",
+      "libelle": "Jour du dernier contact",
+      "correlation": -0.0112
+    }
+  ],
+  "chronometrage": {
+    "lignes": 13563,
+    "boucles_s": 0.0529854000051273,
+    "numpy_s": 0.002239299996290356,
+    "acceleration": 23.661590717145263
+  }
+}

@@ -196,7 +196,7 @@ def charger_contacts(chemin, codebook, membre="bank-full.csv", journal=None):
                 nb_rejets = nb_rejets + 1
                 motifs[exc.motif] = motifs[exc.motif] + 1
                 if journal is not None:
-                    journal.warning("Ligne %d rejetée : %s", exc.numero_ligne, exc.motif)
+                    journal.warning("Ligne %d rejetée : %s", exc.numero, exc.motif)
                 continue
 
             for colonne in inconnues_ligne:
