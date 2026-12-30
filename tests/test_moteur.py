@@ -3,7 +3,7 @@
 
 import numpy as np
 
-from bankmark import moteur_boucles, moteur_numpy
+from bankmark import boucles, moteur_numpy
 from bankmark.chargement import charger_codebook, charger_contacts
 from bankmark.structures import apercu_numpy, vers_matrice
 
@@ -14,7 +14,7 @@ def test_egalite_moteurs(fichier_codebook, fichier_csv):
 
     assert qualite["valides"] == 3
     assert qualite["rejets"] == 0
-    assert qualite["inconnus"] == {"job": 1}
+    assert qualite["inconnus"] == {"poutcome": 2, "job": 1}
 
     X, y = vers_matrice(contacts)
     assert X.shape == (3, 7)
@@ -29,24 +29,24 @@ def test_egalite_moteurs(fichier_codebook, fichier_csv):
     groupes = y.tolist()
 
     assert np.isclose(
-        moteur_boucles.moyenne(ages),
+        boucles.moyenne(ages),
         moteur_numpy.moyenne(ages),
     )
     assert np.isclose(
-        moteur_boucles.ecart_type(ages),
+        boucles.ecart_type(ages),
         moteur_numpy.ecart_type(ages),
     )
     assert np.isclose(
-        moteur_boucles.taux_souscription(y),
+        boucles.taux_souscription(y),
         moteur_numpy.taux_souscription(y),
     )
 
-    grp_boucles = moteur_boucles.moyenne_par_groupe(ages, groupes)
+    grp_boucles = boucles.moyenne_par_groupe(ages, groupes)
     grp_numpy = moteur_numpy.moyenne_par_groupe(ages, groupes)
     for cle in grp_boucles:
         assert np.isclose(grp_boucles[cle], grp_numpy[cle])
 
-    corrs_boucles = moteur_boucles.correlations_colonnes(X.tolist(), y.tolist())
+    corrs_boucles = boucles.correlations_colonnes(X.tolist(), y.tolist())
     corrs_numpy = moteur_numpy.correlations_colonnes(X, y)
     assert np.allclose(corrs_boucles, corrs_numpy)
 
