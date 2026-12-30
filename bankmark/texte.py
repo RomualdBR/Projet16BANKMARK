@@ -169,12 +169,76 @@ def trier_mois(abrevs):
     return sorted(abrevs, key=numero_mois)
 
 
-# --- Fonctions de la prochaine branche (stubs en attente) ---
+def fiche_contact(codebook, entete, valeurs, identifiant="C1"):
+    """Formate une fiche texte alignée d'un contact à partir du codebook."""
+    lignes = ["Fiche " + identifiant]
+    paires = []
+
+    # On associe chaque nom de colonne à sa valeur correspondante
+    for colonne, valeur in zip(entete, valeurs):
+        valeur_propre = valeur.strip().strip('"')
+
+        # On cherche le libellé français et la traduction éventuelle de la valeur
+        if colonne in codebook:
+            libelle, modalites = codebook[colonne]
+            if modalites is not None and valeur_propre in modalites:
+                valeur_traduite = modalites[valeur_propre]
+            else:
+                valeur_traduite = valeur_propre
+        else:
+            libelle = colonne
+            valeur_traduite = valeur_propre
+
+        paires.append((libelle, valeur_traduite))
+
+    # On calcule la largeur maximale des libellés pour aligner les ':'
+    largeur_max = 0
+    for libelle, _ in paires:
+        if len(libelle) > largeur_max:
+            largeur_max = len(libelle)
+
+    # On construit chaque ligne alignée
+    for libelle, valeur_traduite in paires:
+        ligne_formatee = f"{libelle:<{largeur_max}} : {valeur_traduite}"
+        lignes.append(ligne_formatee)
+
+    return "\n".join(lignes)
 
 
-def fiche_contact(codebook, entete, valeurs):
-    return 0
+def histogramme_texte(effectifs, largeur=25):
+    """Construit un histogramme horizontal simple avec des caractères '#'."""
+    if len(effectifs) == 0:
+        return ""
 
+    # On trouve le plus grand effectif pour mettre les barres à l'échelle
+    maximum = 0
+    for valeur in effectifs.values():
+        if valeur > maximum:
+            maximum = valeur
 
-def histogramme_texte(effectifs, largeur):
-    return 0
+    # On calcule les largeurs d'alignement pour les étiquettes et les nombres
+    largeur_cle = 0
+    largeur_val = 0
+    for cle, valeur in effectifs.items():
+        if len(cle) > largeur_cle:
+            largeur_cle = len(cle)
+        texte_val = str(valeur)
+        if len(texte_val) > largeur_val:
+            largeur_val = len(texte_val)
+
+    lignes = []
+    for cle, valeur in effectifs.items():
+        # On calcule le nombre de '#' proportionnel au maximum
+        if maximum > 0 and valeur > 0:
+            ratio = (valeur * largeur) / maximum
+            nb_diezes = int(ratio + 0.5)
+            if nb_diezes < 1:
+                nb_diezes = 1
+        else:
+            nb_diezes = 0
+
+        barres = "#" * nb_diezes
+        ligne = f"{cle:<{largeur_cle}} | {barres:<{largeur}} | {valeur:>{largeur_val}}"
+        lignes.append(ligne)
+
+    return "\n".join(lignes)
