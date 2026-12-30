@@ -194,9 +194,78 @@ def classement_professions(contacts, effectif_min=500):
     lignes_classement.sort(key=lambda item: (-item[2], item[0]))
     return lignes_classement
 
+
 def vers_matrice(contacts):
-    return np.empty((0, 7), dtype=np.int64), np.empty((0,), dtype=np.int64)
+    """Convertit la liste de Contact en matrices NumPy X (N, 7) et y (N,)."""
+    nb_contacts = len(contacts)
+
+    # Cas vide : on renvoie des tableaux vides avec les bonnes formes et types
+    if nb_contacts == 0:
+        X_vide = np.empty((0, len(COLONNES_NUMERIQUES)), dtype=np.int64)
+        y_vide = np.empty((0,), dtype=np.int64)
+        return X_vide, y_vide
+
+    lignes_X = []
+    valeurs_y = []
+
+    for contact in contacts:
+        ligne = []
+        # On extrait les 7 colonnes numériques dans l'ordre exact attendu
+        for colonne in COLONNES_NUMERIQUES:
+            valeur = contact.valeurs.get(colonne, 0)
+            if est_entier(str(valeur)):
+                ligne.append(int(valeur))
+            else:
+                ligne.append(0)
+        lignes_X.append(ligne)
+
+        # Cible binaire : 1 si souscrit, 0 sinon
+        if contact.souscrit:
+            valeurs_y.append(1)
+        else:
+            valeurs_y.append(0)
+
+    X = np.array(lignes_X, dtype=np.int64)
+    y = np.array(valeurs_y, dtype=np.int64)
+    return X, y
 
 
 def apercu_numpy(X, y):
-    return {}
+    """Retourne un résumé simple des tableaux NumPy X et y."""
+    nb_lignes = len(y)
+
+    # Taux global de souscription
+    if nb_lignes > 0:
+        taux_souscription = float(np.mean(y))
+    else:
+        taux_souscription = 0.0
+
+    # Effectifs des classes 0 et 1 avec np.bincount
+    if nb_lignes > 0:
+        effectifs_y = np.bincount(y, minlength=2).tolist()
+    else:
+        effectifs_y = [0, 0]
+
+    # Colonne d'index 5 dans COLONNES_NUMERIQUES correspond à 'pdays'
+    if X.shape[0] > 0 and X.shape[1] > 5:
+        jamais_recontactes = int(np.count_nonzero(X[:, 5] == -1))
+    else:
+        jamais_recontactes = 0
+
+    # Colonne d'index 1 dans COLONNES_NUMERIQUES correspond à 'balance' (solde)
+    if X.shape[0] > 0 and X.shape[1] > 1:
+        solde_min = int(np.min(X[:, 1]))
+        solde_max = int(np.max(X[:, 1]))
+    else:
+        solde_min = 0
+        solde_max = 0
+
+    return {
+        "forme X": X.shape,
+        "dtype": str(X.dtype),
+        "taux_souscription": round(taux_souscription, 3),
+        "effectifs_y": effectifs_y,
+        "jamais_recontactes": jamais_recontactes,
+        "solde_min": solde_min,
+        "solde_max": solde_max,
+    }
