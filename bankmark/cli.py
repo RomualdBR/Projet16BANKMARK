@@ -1,6 +1,3 @@
-# bankmark/cli.py
-"""Phase 4 : interface en ligne de commande (argparse) pour BankMark."""
-
 import argparse
 import logging
 from pathlib import Path

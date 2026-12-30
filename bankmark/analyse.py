@@ -2,7 +2,7 @@ import timeit
 
 import numpy as np
 
-from bankmark import boucles, moteur_numpy
+from bankmark import moteur_boucles, moteur_numpy
 from bankmark.structures import COLONNES_NUMERIQUES
 
 # Registre commun des deux moteurs (même interface)

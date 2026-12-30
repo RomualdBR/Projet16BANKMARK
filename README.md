@@ -35,7 +35,7 @@ python -m bankmark.cli `
   --membre echantillon_corrompu.csv `
   --sortie-json sorties/rapport_corrompu.json `
   --sortie-csv sorties/contacts_corrompu.csv `
-  --log sorties/rejets_corrompu.logs
+  --log sorties/rejets_corrompu.log
 ```
 
 ## Test
@@ -55,3 +55,8 @@ python -m pytest -v
 * CSV lisible (sorties/contacts_lisibles.csv ou chemin passé à --sortie-csv) : export encodé en UTF-8 avec séparateur ; et libellés traduits depuis codebook.txt.
 
 * Journal des rejets (sorties/rejets.log ou chemin passé à --log) : trace des lignes rejetées (numéro de ligne et motif) ainsi que des erreurs bloquantes.
+
+## Source des données
+
+Moro, S., Rita, P. & Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5K306 — Licence Creative Commons Attribution 4.0 (CC BY 4.0)[cite: 12].
