@@ -36,3 +36,22 @@ python -m bankmark.cli `
   --sortie-json sorties/rapport_corrompu.json `
   --sortie-csv sorties/contacts_corrompu.csv `
   --log sorties/rejets_corrompu.logs
+```
+
+## Test
+
+Commande de test depuis la racine du projet
+
+```powershell
+
+python -m pytest -v
+
+```
+
+## Sorties générées
+
+* Rapport JSON (sorties/rapport.json ou chemin passé à --sortie-json) : effectif total, répartition Oui/Non, taux de souscription, top 3 professions, taux par mois trié, statistiques de solde, contrôle qualité, corrélations et chronométrage éventuel.
+
+* CSV lisible (sorties/contacts_lisibles.csv ou chemin passé à --sortie-csv) : export encodé en UTF-8 avec séparateur ; et libellés traduits depuis codebook.txt.
+
+* Journal des rejets (sorties/rejets.log ou chemin passé à --log) : trace des lignes rejetées (numéro de ligne et motif) ainsi que des erreurs bloquantes.
